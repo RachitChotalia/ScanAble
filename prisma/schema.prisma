@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  scans        Scan[]
+  settings     ScanSetting?
+
+  @@index([email])
+  @@map("users")
+}
+
+model Scan {
+  id                String      @id @default(uuid())
+  userId            String      @map("user_id")
+  sourceUrl         String      @map("source_url")
+  normalizedUrl     String      @map("normalized_url")
+  status            String      @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED, FAILED
+  crawlDepth        Int         @default(10) @map("crawl_depth")
+  wcagLevel         String      @default("AA") @map("wcag_level") // A, AA, AAA
+  followSubdomains  Boolean     @default(false) @map("follow_subdomains")
+  totalPages        Int         @default(0) @map("total_pages")
+  pagesCompleted    Int         @default(0) @map("pages_completed")
+  totalIssues       Int         @default(0) @map("total_issues")
+  criticalCount     Int         @default(0) @map("critical_count")
+  seriousCount      Int         @default(0) @map("serious_count")
+  moderateCount     Int         @default(0) @map("moderate_count")
+  minorCount        Int         @default(0) @map("minor_count")
+  manualReviewCount Int         @default(0) @map("manual_review_count")
+  score             Int         @default(100)
+  durationSeconds   Float       @default(0) @map("duration_seconds")
+  startedAt         DateTime?   @map("started_at")
+  completedAt       DateTime?   @map("completed_at")
+  createdAt         DateTime    @default(now()) @map("created_at")
+  updatedAt         DateTime    @updatedAt @map("updated_at")
+
+  user              User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pages             ScanPage[]
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("scans")
+}
+
+model ScanPage {
+  id             String      @id @default(uuid())
+  scanId         String      @map("scan_id")
+  url            String
+  depth          Int         @default(0)
+  title          String?
+  statusCode     Int?        @map("status_code")
+  loadTimeMs     Int?        @map("load_time_ms")
+  screenshotPath String?     @map("screenshot_path")
+  htmlSnapshot   String?     @map("html_snapshot")
+  createdAt      DateTime    @default(now()) @map("created_at")
+
+  scan           Scan        @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  violations     Violation[]
+
+  @@index([scanId])
+  @@map("scan_pages")
+}
+
+model Violation {
+  id             String    @id @default(uuid())
+  scanPageId     String    @map("scan_page_id")
+  ruleId         String    @map("rule_id")
+  wcagCriterion  String    @map("wcag_criterion") // e.g. "1.1.1 Non-text Content"
+  wcagLevel      String    @map("wcag_level")     // A, AA, AAA
+  principle      String                           // Perceivable, Operable, Understandable, Robust
+  impact         String                           // critical, serious, moderate, minor
+  status         String    @default("failed")     // failed, manual_review, passed
+  description    String
+  help           String?
+  helpUrl        String?   @map("help_url")
+  html           String?
+  target         String?
+  failureSummary String?   @map("failure_summary")
+  explanation    String?
+  whyItMatters   String?   @map("why_it_matters")
+  correctedCode  String?   @map("corrected_code")
+  verification   String?
+  screenshotPath String?   @map("screenshot_path")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  scanPage       ScanPage  @relation(fields: [scanPageId], references: [id], onDelete: Cascade)
+
+  @@index([scanPageId])
+  @@map("violations")
+}
+
+model ScanSetting {
+  id               String   @id @default(uuid())
+  userId           String   @unique @map("user_id")
+  defaultDepth     Int      @default(10) @map("default_depth")
+  defaultWcagLevel String   @default("AA") @map("default_wcag_level")
+  followSubdomains Boolean  @default(false) @map("follow_subdomains")
+  aiEnabled        Boolean  @default(true) @map("ai_enabled")
+  aiFixSuggestions Boolean  @default(true) @map("ai_fix_suggestions")
+  maxPages         Int      @default(50) @map("max_pages")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("scan_settings")
+}
