@@ -15,33 +15,35 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col bg-[#FAFCFF] text-brand-navy antialiased selection:bg-brand-100 selection:text-brand-800 bg-scan-grid bg-radial-glow">
+      <body className="min-h-full flex flex-col bg-brand-50 text-brand-900 antialiased bg-scan-grid bg-radial-glow selection:bg-accent-sand selection:text-accent-terracotta">
         <Toaster
           position="top-right"
           toastOptions={{
             duration: 3500,
             style: {
-              background: '#0B132B',
-              color: '#FFFFFF',
+              background: '#2B2927',
+              color: '#F9F8F6',
               fontSize: '13px',
-              borderRadius: '8px',
-              boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.2)',
+              fontFamily: '"Epilogue", sans-serif',
+              borderRadius: '2px',
+              border: '1px solid #756A54',
+              boxShadow: '0 10px 25px -5px rgba(43, 41, 39, 0.3)',
             },
           }}
         />
         <Navbar />
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
           {children}
         </main>
-        <footer className="no-print border-t border-slate-200/80 bg-white/70 backdrop-blur-sm py-6 mt-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-brand-500 tracking-tight">ScanAble</span>
-              <span>• WCAG 2.2 Conformance Engine</span>
+        <footer className="no-print border-t border-brand-200 bg-brand-50/70 backdrop-blur-md py-8 mt-12 animate-fade-in" style={{ animationDelay: '800ms' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-brand-600">
+            <div className="flex items-center gap-3">
+              <span className="font-serif italic font-bold text-accent-terracotta text-lg tracking-tight">ScanAble</span>
+              <span className="hidden sm:inline-block w-px h-4 bg-brand-300"></span>
+              <span className="font-medium">WCAG 2.2 Conformance Engine</span>
             </div>
             <div className="flex items-center gap-6">
-              <span className="tech-badge text-slate-400">NORMATIVE: W3C WCAG 2.2 (A/AA/AAA)</span>
-              <span>Deterministic Scorer & AI Remediation</span>
+              <span className="tech-badge text-accent-slate px-2 py-1 bg-brand-100 rounded-sm">NORMATIVE: W3C WCAG 2.2 (A/AA/AAA)</span>
             </div>
           </div>
         </footer>

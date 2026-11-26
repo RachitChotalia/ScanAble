@@ -13,6 +13,10 @@ function findChromeExecutable(): string | undefined {
     'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
     'C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
     '/usr/bin/google-chrome',
     '/usr/bin/chromium-browser',
     '/usr/bin/chromium',
@@ -59,7 +63,6 @@ export async function getBrowserInstance(): Promise<Browser> {
         '--disable-accelerated-2d-canvas',
         '--disable-gpu',
         '--no-zygote',
-        '--single-process',
         '--window-size=1280,800',
       ],
       defaultViewport: {

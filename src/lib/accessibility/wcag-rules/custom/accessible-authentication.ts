@@ -11,7 +11,7 @@ export const accessibleAuthScript = `
     // Check if onpaste is disabled or if user-select is none
     const hasPasteBlocked = pw.getAttribute('onpaste') === 'return false' || pw.hasAttribute('data-disable-paste');
     const style = window.getComputedStyle(pw);
-    const isUserSelectNone = style.userSelect === 'none' || (style as any).webkitUserSelect === 'none';
+    const isUserSelectNone = style.userSelect === 'none' || style['webkitUserSelect'] === 'none';
 
     if (hasPasteBlocked || isUserSelectNone) {
       let selector = pw.tagName.toLowerCase();

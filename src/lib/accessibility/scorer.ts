@@ -89,7 +89,7 @@ export function calculateAccessibilityScore(
   // Compute 4 Principle Breakdowns
   const computePrinciplePercent = (pName: WCAGPrinciple, baseChecks: number) => {
     const stats = principleViolations[pName];
-    if (!stats || stats.failed === 0) return 98;
+    if (!stats || stats.failed === 0) return 100;
     const base = baseChecks * safePages;
     const pScore = (base / (base + stats.weightedPenalty * 1.2)) * 100;
     return Math.max(20, Math.min(99, Math.round(pScore)));

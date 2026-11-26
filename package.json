@@ -2,21 +2,33 @@
   "name": "scanable",
   "version": "1.0.0",
   "private": true,
+  "bin": {
+    "scanable": "./bin/scanable.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "prisma generate && next build",
+    "build:cli": "tsup",
+    "cli": "node ./bin/scanable.mjs",
     "postinstall": "prisma generate",
     "start": "next start -p 3000",
     "lint": "next lint",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
-    "prisma:seed": "node scripts/seed.js"
+    "prisma:seed": "node scripts/seed.js",
+    "telegram:bot": "node scripts/telegram-bot.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
+    "@rollup/rollup-darwin-arm64": "^4.64.5",
     "axe-core": "^4.10.2",
     "bcryptjs": "^2.4.3",
     "clsx": "^2.1.1",
+    "commander": "^15.0.0",
     "cookie": "^1.0.2",
     "dotenv": "^16.4.7",
     "framer-motion": "^11.15.0",
@@ -24,6 +36,8 @@
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.468.0",
     "next": "^14.2.20",
+    "ora": "^9.4.1",
+    "picocolors": "^1.1.1",
     "puppeteer": "^23.10.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -43,6 +57,7 @@
     "postcss": "^8.4.49",
     "prisma": "^5.22.0",
     "tailwindcss": "^3.4.16",
+    "tsup": "^8.5.1",
     "typescript": "^5.7.2"
   }
 }

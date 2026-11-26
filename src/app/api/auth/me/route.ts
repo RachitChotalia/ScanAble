@@ -5,7 +5,7 @@ import { StorageService } from '@/lib/db/storage';
 export async function GET(req: NextRequest) {
   const session = getSession(req);
   if (!session) {
-    return NextResponse.json({ authenticated: false, user: null }, { status: 401 });
+    return NextResponse.json({ authenticated: false, user: null }, { status: 200 });
   }
 
   const user = await StorageService.findUserById(session.userId);

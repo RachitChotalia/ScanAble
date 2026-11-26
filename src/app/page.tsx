@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Sparkles, Globe, Shield, Zap, CheckCircle, Search, Layers, Sliders } from 'lucide-react';
+import { ArrowRight, Sparkles, Globe, Shield, Sliders } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function LandingPage() {
@@ -15,7 +15,6 @@ export default function LandingPage() {
   const [showConfig, setShowConfig] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Load user default settings if set
   useEffect(() => {
     fetch('/api/settings')
       .then(res => res.json())
@@ -76,89 +75,89 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="py-8 sm:py-16 max-w-4xl mx-auto flex flex-col items-center text-center">
-      {/* Editorial Pill */}
-      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 shadow-xs mb-6 animate-fade-in">
-        <span className="w-2 h-2 rounded-full bg-brand-500 animate-pulse" />
-        <span className="tech-badge text-brand-700 text-[11px] font-bold">
+    <div className="hero-shell py-12 sm:py-24 max-w-5xl mx-auto flex flex-col items-center text-center">
+      
+      <div className="inline-flex items-center gap-3 px-4 py-2 rounded-none border border-brand-200 bg-brand-50 shadow-[4px_4px_0_rgba(211,82,48,0.1)] mb-10 animate-fade-in stagger-1">
+        <span className="w-1.5 h-1.5 rounded-full bg-accent-terracotta animate-pulse" />
+        <span className="tech-badge text-[10px] text-accent-slate uppercase tracking-widest">
           WCAG 2.2 Normative Audit Engine
         </span>
       </div>
 
-      {/* Editorial Serif Display Heading */}
-      <h1 className="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-brand-navy max-w-2xl leading-[1.15]">
-        Run an audit
+      <h1 className="hero-title font-serif text-5xl sm:text-7xl lg:text-[5rem] text-brand-900 max-w-3xl leading-[1.05] tracking-tight animate-fade-in stagger-2">
+        Make every <em>interface</em> profoundly accessible.
       </h1>
 
-      <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
-        Enter any URL to scan for WCAG 2.2 accessibility violations and get actionable fixes.
+      <p className="mt-8 text-lg sm:text-xl text-brand-600 max-w-2xl leading-relaxed font-light animate-fade-in stagger-3">
+        Enter any URL to scan for WCAG 2.2 accessibility violations. Real-time DOM traversal meets intelligent remediation.
       </p>
 
       {/* Hero Scanner Form Card */}
-      <div className="w-full mt-8 sm:mt-10">
-        <form onSubmit={handleStartScan} className="relative">
-          <div className="glass-panel rounded-2xl p-2.5 sm:p-3 shadow-xl shadow-brand-500/5 flex flex-col sm:flex-row items-center gap-2 border border-slate-200/80 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/10 transition-all">
-            <div className="relative flex-1 w-full flex items-center pl-3">
-              <Globe className="w-5 h-5 text-slate-400 mr-2 flex-shrink-0" />
+      <div className="w-full max-w-3xl mt-12 sm:mt-16 animate-fade-in" style={{ animationDelay: '600ms' }}>
+        <form onSubmit={handleStartScan} className="relative z-10">
+          <div className="glass-panel p-2 shadow-card-soft flex flex-col sm:flex-row items-center gap-3 border-2 border-brand-200 focus-within:border-accent-slate focus-within:shadow-[8px_8px_0_rgba(58,96,110,0.1)] transition-all duration-500 rounded-sm">
+            <div className="relative flex-1 w-full flex items-center pl-4 py-2">
+              <Globe className="w-5 h-5 text-brand-400 mr-3 flex-shrink-0" />
               <input
                 type="text"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://example.com"
-                className="w-full bg-transparent border-0 text-sm sm:text-base font-medium text-brand-navy placeholder:text-slate-400 focus:outline-none focus:ring-0"
+                className="w-full bg-transparent border-0 text-lg font-medium text-brand-900 placeholder:text-brand-400 focus:outline-none focus:ring-0 font-sans"
                 disabled={loading}
               />
             </div>
 
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="flex items-center gap-3 w-full sm:w-auto px-2 pb-2 sm:px-0 sm:pb-0">
               <button
                 type="button"
                 onClick={() => setShowConfig(!showConfig)}
-                className={`p-2.5 rounded-xl border transition-colors ${
-                  showConfig ? 'bg-brand-50 border-brand-300 text-brand-600' : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-brand-navy'
+                className={`p-3 rounded-none border transition-colors ${
+                  showConfig ? 'bg-brand-100 border-accent-slate text-accent-slate' : 'bg-transparent border-transparent text-brand-500 hover:bg-brand-100 hover:text-brand-800'
                 }`}
-                title="Configure crawl parameters"
+                title="Configure parameters"
               >
-                <Sliders className="w-4 h-4" />
+                <Sliders className="w-5 h-5" />
               </button>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-600 via-brand-500 to-brand-700 hover:from-brand-500 hover:to-brand-600 shadow-md shadow-brand-500/25 active:scale-95 transition-all disabled:opacity-50"
+                className="flex-1 sm:flex-initial flex items-center justify-center gap-3 px-8 py-4 rounded-none font-bold text-sm tracking-wide uppercase text-white bg-accent-terracotta hover:bg-[#b84323] shadow-[4px_4px_0_rgba(43,41,39,0.9)] hover:translate-y-[2px] hover:shadow-[2px_2px_0_rgba(43,41,39,0.9)] active:translate-y-[4px] active:shadow-none transition-all disabled:opacity-60 disabled:pointer-events-none"
               >
-                <span>{loading ? 'Starting...' : 'Scan'}</span>
+                <span>{loading ? 'Scanning' : 'Audit'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
 
           {/* Quick Settings Drawer */}
-          {showConfig && (
-            <div className="mt-3 p-5 rounded-xl bg-white border border-slate-200/80 shadow-card-soft text-left grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs animate-fade-in">
+          <div className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${showConfig ? 'max-h-96 opacity-100 mt-4' : 'max-h-0 opacity-0 mt-0'}`}>
+            <div className="p-6 bg-white border border-brand-200 text-left grid grid-cols-1 sm:grid-cols-3 gap-8 shadow-inner rounded-sm relative">
+              <div className="absolute top-0 left-0 w-1 h-full bg-accent-slate"></div>
               <div>
-                <label className="font-bold text-slate-700 block mb-1.5">Crawl Depth: {depth}</label>
+                <label className="font-bold text-brand-800 block mb-3 text-sm tracking-wide">CRAWL DEPTH: <span className="text-accent-slate font-mono">{depth}</span></label>
                 <input
                   type="range"
                   min="1"
                   max="50"
                   value={depth}
                   onChange={(e) => setDepth(Number(e.target.value))}
-                  className="w-full accent-brand-600"
+                  className="w-full accent-accent-slate"
                 />
-                <span className="text-[10px] text-slate-400">Max link traversal depth</span>
+                <span className="text-xs text-brand-500 mt-2 block italic">Max link traversal depth</span>
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1.5">WCAG Level</label>
-                <div className="flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+                <label className="font-bold text-brand-800 block mb-3 text-sm tracking-wide">WCAG LEVEL</label>
+                <div className="flex border border-brand-200 bg-brand-50 p-1">
                   {(['A', 'AA', 'AAA'] as const).map(lvl => (
                     <button
                       key={lvl}
                       type="button"
                       onClick={() => setWcagLevel(lvl)}
-                      className={`flex-1 py-1 rounded text-xs font-bold transition-all ${
-                        wcagLevel === lvl ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-500'
+                      className={`flex-1 py-1.5 text-xs font-bold tracking-wider transition-all rounded-sm ${
+                        wcagLevel === lvl ? 'bg-white text-accent-terracotta shadow-sm border border-brand-200' : 'text-brand-500 hover:text-brand-800'
                       }`}
                     >
                       {lvl}
@@ -168,54 +167,60 @@ export default function LandingPage() {
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1.5">Subdomains & AI</label>
-                <div className="flex flex-col gap-1.5 text-slate-600">
-                  <label className="flex items-center gap-2 cursor-pointer">
+                <label className="font-bold text-brand-800 block mb-3 text-sm tracking-wide">BEHAVIOR</label>
+                <div className="flex flex-col gap-3 text-brand-700 text-sm">
+                  <label className="flex items-center gap-3 cursor-pointer group">
+                    <div className={`w-5 h-5 flex items-center justify-center border transition-colors ${followSubdomains ? 'bg-accent-slate border-accent-slate' : 'border-brand-300 bg-white group-hover:border-accent-slate'}`}>
+                      {followSubdomains && <CheckCircle className="w-3.5 h-3.5 text-white" />}
+                    </div>
                     <input
                       type="checkbox"
                       checked={followSubdomains}
                       onChange={(e) => setFollowSubdomains(e.target.checked)}
-                      className="rounded text-brand-600"
+                      className="hidden"
                     />
-                    <span>Follow Subdomains</span>
+                    <span className="select-none">Follow Subdomains</span>
                   </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
+                  <label className="flex items-center gap-3 cursor-pointer group">
+                    <div className={`w-5 h-5 flex items-center justify-center border transition-colors ${aiEnabled ? 'bg-accent-terracotta border-accent-terracotta' : 'border-brand-300 bg-white group-hover:border-accent-terracotta'}`}>
+                      {aiEnabled && <CheckCircle className="w-3.5 h-3.5 text-white" />}
+                    </div>
                     <input
                       type="checkbox"
                       checked={aiEnabled}
                       onChange={(e) => setAiEnabled(e.target.checked)}
-                      className="rounded text-brand-600"
+                      className="hidden"
                     />
-                    <span>AI Remediation</span>
+                    <span className="select-none">AI Remediation</span>
                   </label>
                 </div>
               </div>
             </div>
-          )}
+          </div>
         </form>
 
-        {/* Configuration Status Chips (Prompt section 16 requirement) */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-4 text-xs font-mono">
-          <div className="tech-badge bg-white px-2.5 py-1 rounded-md border border-slate-200 text-slate-600 shadow-xs">
-            DEPTH: <strong className="text-brand-600">{depth}</strong>
+        {/* Configuration Status Chips */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-6 text-[10px] font-mono tracking-widest uppercase">
+          <div className="px-3 py-1.5 border border-brand-200 bg-white text-brand-600">
+            DEPTH: <strong className="text-accent-slate">{depth}</strong>
           </div>
-          <div className="tech-badge bg-white px-2.5 py-1 rounded-md border border-slate-200 text-slate-600 shadow-xs">
-            LEVEL: <strong className="text-brand-600">{wcagLevel}</strong>
+          <div className="px-3 py-1.5 border border-brand-200 bg-white text-brand-600">
+            LEVEL: <strong className="text-accent-terracotta">{wcagLevel}</strong>
           </div>
-          <div className="tech-badge bg-white px-2.5 py-1 rounded-md border border-slate-200 text-slate-600 shadow-xs">
-            AI: <strong className={aiEnabled ? 'text-emerald-600' : 'text-slate-400'}>{aiEnabled ? 'ACTIVE' : 'OFF'}</strong>
+          <div className="px-3 py-1.5 border border-brand-200 bg-white text-brand-600">
+            AI: <strong className={aiEnabled ? 'text-accent-terracotta' : 'text-brand-400'}>{aiEnabled ? 'ACTIVE' : 'OFF'}</strong>
           </div>
         </div>
 
         {/* Quick Sample Targets */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
-          <span>Try quick sample:</span>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs text-brand-500 font-medium">
+          <span className="italic">Try a sample:</span>
           {sampleUrls.map(s => (
             <button
               key={s.url}
               type="button"
               onClick={() => setUrl(s.url)}
-              className="text-brand-600 hover:text-brand-800 bg-brand-50 hover:bg-brand-100/80 px-2.5 py-1 rounded-md border border-brand-200/60 font-medium transition-colors"
+              className="text-brand-700 hover:text-accent-terracotta border-b border-dashed border-brand-400 hover:border-accent-terracotta pb-0.5 transition-colors"
             >
               {s.name}
             </button>
@@ -223,38 +228,46 @@ export default function LandingPage() {
         </div>
       </div>
 
-      {/* Feature Cards (Prompt section 16 requirement) */}
-      <div className="w-full mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
-        <div className="glass-panel glass-panel-hover rounded-2xl p-6 shadow-card-soft">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-brand-600 mb-4 shadow-xs">
+      {/* Feature Cards */}
+      <div className="w-full mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+        <div className="feature-tile glass-panel glass-panel-hover p-8 animate-fade-in" style={{ animationDelay: '800ms' }}>
+          <div className="w-12 h-12 rounded-full bg-[#F2EDE4] flex items-center justify-center text-accent-terracotta mb-6">
             <Sparkles className="w-5 h-5" />
           </div>
-          <h3 className="font-bold text-base text-brand-navy">AI Remediation</h3>
-          <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-            Intelligent fix suggestions for every violation found with before & after corrected code.
+          <h3 className="font-serif text-xl font-semibold text-brand-900">AI Remediation</h3>
+          <p className="mt-3 text-sm text-brand-600 leading-relaxed font-light">
+            Intelligent fix suggestions for every violation found with before & after corrected code directly integrated.
           </p>
         </div>
 
-        <div className="glass-panel glass-panel-hover rounded-2xl p-6 shadow-card-soft">
-          <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-600 mb-4 shadow-xs">
+        <div className="feature-tile glass-panel glass-panel-hover p-8 animate-fade-in" style={{ animationDelay: '1000ms' }}>
+          <div className="w-12 h-12 rounded-full bg-[#E5E9EC] flex items-center justify-center text-accent-slate mb-6">
             <Globe className="w-5 h-5" />
           </div>
-          <h3 className="font-bold text-base text-brand-navy">Live DOM Scanning</h3>
-          <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-            Crawl multiple pages and test the fully rendered JavaScript DOM using headless Chromium.
+          <h3 className="font-serif text-xl font-semibold text-brand-900">Live DOM Scanning</h3>
+          <p className="mt-3 text-sm text-brand-600 leading-relaxed font-light">
+            Crawl multiple pages and test the fully rendered JavaScript DOM using headless Chromium in real-time.
           </p>
         </div>
 
-        <div className="glass-panel glass-panel-hover rounded-2xl p-6 shadow-card-soft">
-          <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 mb-4 shadow-xs">
+        <div className="feature-tile glass-panel glass-panel-hover p-8 animate-fade-in" style={{ animationDelay: '1200ms' }}>
+          <div className="w-12 h-12 rounded-full bg-[#EAECE4] flex items-center justify-center text-accent-olive mb-6">
             <Shield className="w-5 h-5" />
           </div>
-          <h3 className="font-bold text-base text-brand-navy">WCAG 2.2 Coverage</h3>
-          <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-            Full A, AA, and AAA success criteria coverage including Target Size and Focus Obscured checks.
+          <h3 className="font-serif text-xl font-semibold text-brand-900">WCAG 2.2 Coverage</h3>
+          <p className="mt-3 text-sm text-brand-600 leading-relaxed font-light">
+            Full A, AA, and AAA success criteria coverage including Target Size and Focus Obscured contextual checks.
           </p>
         </div>
       </div>
     </div>
+  );
+}
+
+function CheckCircle({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
   );
 }

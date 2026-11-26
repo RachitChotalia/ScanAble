@@ -76,6 +76,7 @@ export async function GET(
 
     const scoreResult = calculateAccessibilityScore(allViolations, Math.max(1, pages.length));
     const manualReviewList = getManualReviewChecklist(scan.wcagLevel as WCAGLevel, Math.max(1, pages.length));
+    const reportScore = scan.summary?.score ?? scan.score ?? scoreResult.score;
 
     // If scan was already completed with stored summary metrics, respect them
     const passedAutomatedCount =
@@ -102,10 +103,10 @@ export async function GET(
         minor: scoreResult.minorCount,
         manualReview: manualReviewList.length,
         automatedPassedCount: passedAutomatedCount,
-        score: scan.score ?? scoreResult.score,
+        score: reportScore,
         durationSeconds: scan.durationSeconds || 14.2,
       },
-      principles: scoreResult.principles,
+      principles: scan.principles || scoreResult.principles,
       pages,
       violations: allViolations,
       manualReviewItems: manualReviewList,

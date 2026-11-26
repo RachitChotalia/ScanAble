@@ -31,3 +31,5 @@ next-env.d.ts
 
 # Screenshots / cache
 public/screenshots/temp-*
+
+.vercel

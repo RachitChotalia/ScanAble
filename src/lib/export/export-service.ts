@@ -77,7 +77,7 @@ export function generateHtmlPrintReport(scan: ScanDetails): string {
     minute: '2-digit',
   });
 
-  const score = scan.summary?.score ?? 100;
+  const score = scan.summary?.score ?? 0;
   let scoreColor = '#10B981'; // green
   let scoreLabel = 'High Accessibility Conformance';
   let scoreDescription = 'The evaluated pages exhibit strong adherence to WCAG 2.2 criteria with minimal critical barriers.';
@@ -570,7 +570,7 @@ export function generateHtmlPrintReport(scan: ScanDetails): string {
         statusCode: 200,
         loadTimeMs: 350,
         violationsCount: { total: scan.violations.length },
-        score: scan.summary?.score ?? 100,
+        score: scan.summary?.score ?? score,
       }]).map((p: any, i: number) => `
         <tr>
           <td>${i + 1}</td>
@@ -581,7 +581,7 @@ export function generateHtmlPrintReport(scan: ScanDetails): string {
           <td><span style="color: ${p.statusCode === 200 ? '#16A34A' : '#DC2626'}; font-weight: 700;">${p.statusCode || 200}</span></td>
           <td>${p.loadTimeMs || 0}ms</td>
           <td><strong style="color: ${(p.violationsCount?.total || 0) > 0 ? '#DC2626' : '#16A34A'};">${p.violationsCount?.total || 0}</strong></td>
-          <td><strong>${p.score ?? 100}/100</strong></td>
+          <td><strong>${p.score ?? score}/100</strong></td>
         </tr>
       `).join('')}
     </tbody>

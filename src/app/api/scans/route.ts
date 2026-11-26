@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSession } from '@/lib/auth/session';
 import { StorageService } from '@/lib/db/storage';
+import { hashPassword } from '@/lib/auth/passwords';
 import { validateTargetUrl } from '@/lib/security/ssrf';
 import { runCrawlerScan } from '@/lib/crawler/crawler';
 import { WCAGLevel } from '@/types/audit';
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
         demoUser = await StorageService.createUser({
           name: 'Demo Auditor',
           email: 'demo@scanable.app',
-          passwordHash: '$2a$10$demoHashForInstantEvaluationScanable2026',
+          passwordHash: await hashPassword('scanable2026!'),
         });
       }
       session = {

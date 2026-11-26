@@ -1,68 +1,219 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --foreground: #0B132B;
-  --background: #FAFCFF;
+  --foreground: #2B2927;
+  --background: #F9F8F6;
+  --paper: #FFFFFF;
+  --ink: #2B2927;
+  --muted-ink: #756A54;
+  --line: #E6E4DD;
+  --terracotta: #D35230;
+  --slate: #3A606E;
+  --sand: #E3DBCB;
 }
 
 body {
   color: var(--foreground);
   background-color: var(--background);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Epilogue', sans-serif;
   overflow-x: hidden;
 }
 
-/* Subtle Technical Grid Background */
-.bg-scan-grid {
-  background-image: 
-    linear-gradient(to right, rgba(0, 102, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 102, 255, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
+.site-nav {
+  background: rgba(249, 248, 246, 0.85) !important;
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-bottom: 1px solid var(--line) !important;
 }
 
+/* Add some depth to the background using a layered gradient and noise */
 .bg-radial-glow {
-  background: radial-gradient(circle at 50% 10%, rgba(0, 194, 255, 0.08) 0%, rgba(0, 102, 255, 0.03) 45%, transparent 70%);
+  background: 
+    radial-gradient(ellipse at top right, rgba(211, 82, 48, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom left, rgba(58, 96, 110, 0.1) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  background-attachment: fixed;
 }
 
-/* Glassmorphism surfaces */
+.bg-scan-grid {
+  background-image:
+    linear-gradient(to right, rgba(43, 41, 39, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 41, 39, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Architectural geometric accent */
+.hero-shell::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 24rem;
+  height: 24rem;
+  top: 10%;
+  left: -5%;
+  border: 1px solid rgba(211, 82, 48, 0.15);
+  border-radius: 100% 0 0 0;
+  transform: rotate(-15deg);
+  box-shadow: inset 0 0 60px rgba(211, 82, 48, 0.05);
+}
+
+.hero-shell::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 18rem;
+  height: 18rem;
+  bottom: 0%;
+  right: -5%;
+  border: 1px solid rgba(58, 96, 110, 0.15);
+  border-radius: 0 100% 0 0;
+  transform: rotate(10deg);
+  background: linear-gradient(135deg, rgba(58, 96, 110, 0.05), transparent);
+}
+
+.signal-label {
+  color: var(--terracotta);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  text-wrap: balance;
+}
+
+/* Distinctive emphasis */
+.hero-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--slate);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-title em::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--terracotta);
+  opacity: 0.4;
+  transform: rotate(-1deg);
+}
+
+/* Ceramic-style cards */
+.feature-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  border-top-right-radius: 2rem;
+  border-bottom-left-radius: 1rem;
+}
+
+.feature-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--terracotta);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.feature-tile:hover::before {
+  transform: scaleY(1);
+}
+
+/* Staggered load effects */
+.feature-tile:nth-child(1) { animation-delay: 200ms; }
+.feature-tile:nth-child(2) { animation-delay: 400ms; }
+.feature-tile:nth-child(3) { animation-delay: 600ms; }
+
+/* Translucent ceramic surfaces */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(43, 41, 39, 0.03);
 }
 
 .glass-panel-hover {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .glass-panel-hover:hover {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(0, 102, 255, 0.3);
-  box-shadow: 0 12px 32px -4px rgba(0, 51, 153, 0.08);
-  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(43, 41, 39, 0.08);
+  transform: translateY(-4px);
+  border-color: rgba(58, 96, 110, 0.3);
 }
 
 /* Technical micro-badge */
 .tech-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  font-weight: 500;
 }
 
-/* Focus visibility for ScanAble itself */
+/* Focus visibility */
 *:focus-visible {
-  outline: 2px solid #0066FF;
-  outline-offset: 2px;
+  outline: 2px solid var(--terracotta);
+  outline-offset: 4px;
 }
 
-/* Print Styles for Executive PDF Audits */
+.font-serif {
+  font-family: 'Fraunces', Georgia, serif !important;
+}
+
+/* Elegant staggered reveal animation */
+@keyframes editorial-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) rotate(-1deg);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+.animate-fade-in {
+  animation: editorial-reveal 1s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.stagger-1 { animation-delay: 150ms; }
+.stagger-2 { animation-delay: 300ms; }
+.stagger-3 { animation-delay: 450ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+::selection {
+  background: var(--sand);
+  color: var(--terracotta);
+}
+
+/* Print Styles */
 @media print {
   body {
     background: #FFFFFF !important;
@@ -75,7 +226,7 @@ body {
     display: block !important;
   }
   .glass-panel {
-    border: 1px solid #E2E8F0 !important;
+    border: 1px solid #E6E4DD !important;
     background: #FFFFFF !important;
     box-shadow: none !important;
   }

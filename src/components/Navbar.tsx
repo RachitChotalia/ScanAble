@@ -61,24 +61,24 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="site-nav sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-brand-cyan flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform duration-200">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="w-10 h-10 border border-accent-terracotta bg-white flex items-center justify-center text-accent-terracotta transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:bg-accent-terracotta group-hover:text-white rounded-sm">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-lg text-brand-navy tracking-tight">Scan<span className="text-brand-500">Able</span></span>
-              <span className="tech-badge bg-blue-50 text-brand-600 px-1.5 py-0.5 rounded border border-blue-200/60">2.2</span>
+            <div className="flex items-center gap-2">
+              <span className="font-serif italic font-bold text-2xl text-brand-900 tracking-tight">ScanAble</span>
+              <span className="tech-badge bg-brand-100 text-accent-slate px-1.5 py-0.5 border border-brand-200">2.2</span>
             </div>
-            <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold -mt-1">WCAG Auditor</span>
+            <span className="text-[9px] text-brand-500 uppercase tracking-widest font-bold -mt-0.5">WCAG Auditor</span>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden md:flex items-center gap-6">
           {navItems.map(item => {
             const Icon = item.icon;
             const isActive = pathname === item.href || (item.href === '/' && pathname.startsWith('/scans'));
@@ -86,60 +86,61 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2 text-sm font-semibold uppercase tracking-wider transition-all duration-300 relative group pb-1 ${
                   isActive
-                    ? 'bg-brand-50 text-brand-600 font-semibold'
-                    : 'text-slate-600 hover:text-brand-navy hover:bg-slate-50'
+                    ? 'text-accent-terracotta'
+                    : 'text-brand-600 hover:text-brand-900'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-brand-600' : 'text-slate-400'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-accent-terracotta' : 'text-brand-400 group-hover:text-brand-600'}`} />
                 {item.label}
+                <span className={`absolute bottom-0 left-0 w-full h-[2px] transition-transform duration-300 origin-left ${isActive ? 'scale-x-100 bg-accent-terracotta' : 'scale-x-0 bg-brand-400 group-hover:scale-x-100'}`}></span>
               </Link>
             );
           })}
         </nav>
 
         {/* Action Controls & User Avatar */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-5">
           <button
             onClick={handleQuickDemoSeed}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-brand-700 bg-brand-50/80 hover:bg-brand-100/80 border border-brand-200 rounded-lg transition-all shadow-sm active:scale-95"
+            className="flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-widest text-accent-slate hover:bg-brand-100 border border-brand-200 transition-all rounded-none"
             title="Load sample audit data without crawling"
           >
-            <Sparkles className="w-3.5 h-3.5 text-brand-500 animate-pulse" />
+            <Sparkles className="w-3.5 h-3.5 text-accent-slate animate-pulse" />
             <span>Demo Data</span>
           </button>
 
           {currentUser ? (
-            <div className="flex items-center gap-3 pl-2 border-l border-slate-200">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center text-xs font-bold shadow-inner">
+            <div className="flex items-center gap-4 pl-4 border-l border-brand-200">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 border border-brand-300 bg-brand-50 text-brand-800 flex items-center justify-center font-serif text-sm font-bold">
                   {currentUser.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex flex-col text-left">
-                  <span className="text-xs font-semibold text-brand-navy leading-none">{currentUser.name}</span>
-                  <span className="text-[10px] text-slate-400 leading-tight truncate max-w-[120px]">{currentUser.email}</span>
+                  <span className="text-xs font-bold text-brand-900 uppercase tracking-wide leading-none mb-1">{currentUser.name}</span>
+                  <span className="text-[10px] text-brand-500 leading-tight truncate max-w-[120px] font-mono">{currentUser.email}</span>
                 </div>
               </div>
               <button
                 onClick={handleLogout}
-                className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                className="p-2 text-brand-400 hover:text-accent-terracotta transition-colors"
                 title="Sign Out"
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-5 h-5" />
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div className="flex items-center gap-4 pl-4 border-l border-brand-200">
               <Link
                 href="/auth/login"
-                className="text-xs font-semibold text-slate-700 hover:text-brand-600 px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors"
+                className="text-xs font-bold uppercase tracking-widest text-brand-700 hover:text-accent-terracotta transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 href="/auth/register"
-                className="text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 px-3.5 py-1.5 rounded-lg shadow-sm transition-all"
+                className="text-xs font-bold uppercase tracking-widest text-white bg-brand-900 hover:bg-accent-terracotta px-5 py-2.5 transition-colors rounded-none shadow-[2px_2px_0_rgba(211,82,48,0.3)] hover:shadow-none hover:translate-y-[2px]"
               >
                 Get Started
               </Link>
@@ -151,41 +152,41 @@ export function Navbar() {
         <div className="md:hidden flex items-center gap-2">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-slate-600 hover:bg-slate-100 rounded-lg"
+            className="p-2 text-brand-600 hover:bg-brand-100"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2">
+      <div className={`md:hidden overflow-hidden transition-all duration-300 ${mobileMenuOpen ? 'max-h-96 border-b border-brand-200 bg-white/95 backdrop-blur-md' : 'max-h-0'}`}>
+        <div className="px-4 py-4 space-y-4">
           {navItems.map(item => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600"
+              className="block px-4 py-3 border border-brand-200 text-sm font-bold uppercase tracking-widest text-brand-700 hover:bg-brand-50 hover:text-accent-terracotta"
             >
               {item.label}
             </Link>
           ))}
-          <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
+          <div className="pt-4 border-t border-brand-100 flex flex-col gap-3">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 handleQuickDemoSeed();
               }}
-              className="flex items-center justify-center gap-2 w-full py-2 text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-200 rounded-lg"
+              className="flex items-center justify-center gap-2 w-full py-3 text-xs font-bold uppercase tracking-widest text-accent-slate bg-brand-50 border border-brand-200"
             >
-              <Sparkles className="w-4 h-4 text-brand-500" />
+              <Sparkles className="w-4 h-4" />
               <span>Load Demo Audit</span>
             </button>
             {currentUser ? (
               <button
                 onClick={handleLogout}
-                className="flex items-center justify-center gap-2 w-full py-2 text-xs font-semibold text-red-600 bg-red-50 rounded-lg"
+                className="flex items-center justify-center gap-2 w-full py-3 text-xs font-bold uppercase tracking-widest text-white bg-accent-terracotta"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Sign Out ({currentUser.name})</span>
@@ -194,14 +195,14 @@ export function Navbar() {
               <Link
                 href="/auth/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-center py-2 text-xs font-semibold text-white bg-brand-600 rounded-lg"
+                className="text-center py-3 text-xs font-bold uppercase tracking-widest text-white bg-brand-900 block"
               >
                 Sign In
               </Link>
             )}
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }
